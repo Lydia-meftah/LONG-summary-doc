@@ -27,7 +27,7 @@ def verify_password(username, password):
 # ---- PIPELINE TRANSFORMERS ----
 #summarizer = pipeline("summarization", model="Falconsai/text_summarization")
 #summarizer = pipeline("summarization", model="Bruck08/Text-Summerization-FineTuned-Bart-Large")
-summarizer = pipeline("summarization", model="lylyze/finetuned-distilbart-mna")
+summarizer = pipeline("summarization", model="impira/layoutlm-document-qa")
 #summarizer = pipeline("summarization", model="sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
 #summarizer = pipeline("summarization", model="sshleifer/distilbart-cnn-12-6")
 # summarizer = pipeline("summarization", model="facebook/bart-large-cnn")
@@ -131,4 +131,5 @@ def not_found(e):
 
 if __name__ == "__main__":
     app.run(debug=True)
+
 
