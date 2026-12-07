@@ -7,7 +7,7 @@ Résumé plusieurs PDF ou Word longs (juridique, financier...) via HuggingFace (
 1. Crée `.env` à partir de `.env.example`  
 2. Installe les dépendances :
 3. Lance :
-4. Ouvre [http://localhost:5000](http://localhost:5000) (login : admin / motdepasseultrasecret par défaut)
+4. Ouvre [http://localhost:5000](http://localhost:5000) (identifiants définis dans le fichier .env)
 
 ## ✨ Fonctionnalités
 - Upload multi-fichiers .pdf/.docx
