@@ -1,5 +1,7 @@
 # Résumeur de documents très longs (PDF / Word)
 
+![CI](https://github.com/Lydia-meftah/LONG-summary-doc/actions/workflows/ci.yml/badge.svg)
+
 Application **Flask** qui résume des documents **longs** (PDF, Word) — juridiques,
 financiers, M&A — avec un modèle **Hugging Face Transformers** exécuté **en local**,
 selon une méthode **map-reduce** (découpage en *chunks* → résumé de chaque chunk →
