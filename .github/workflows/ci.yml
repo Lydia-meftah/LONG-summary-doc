@@ -1,12 +1,15 @@
 name: CI
 on: [push, pull_request]
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Syntax check (py_compile)
-        run: python -m py_compile app.py
+      # Les tests n'ont pas besoin de la stack ML (torch/transformers) :
+      # le modèle est chargé à la demande via get_summarizer(). On installe
+      # donc seulement les dépendances nécessaires à l'import et aux tests.
+      - run: pip install Flask Werkzeug python-dotenv Flask-HTTPAuth PyPDF2 python-docx
+      - run: python -m unittest discover -v

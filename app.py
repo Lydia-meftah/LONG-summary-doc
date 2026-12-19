@@ -7,7 +7,6 @@ from dotenv import load_dotenv
 
 import PyPDF2
 import docx
-from transformers import pipeline
 
 # ---- INITIALISATION ET CONFIG ----
 load_dotenv()
@@ -24,13 +23,18 @@ def verify_password(username, password):
     if username in users and check_password_hash(users.get(username), password):
         return username
 
-# ---- PIPELINE TRANSFORMERS ----
-#summarizer = pipeline("summarization", model="Falconsai/text_summarization")
-#summarizer = pipeline("summarization", model="Bruck08/Text-Summerization-FineTuned-Bart-Large")
-summarizer = pipeline("summarization", model="sshleifer/distilbart-cnn-12-6")
-#summarizer = pipeline("summarization", model="sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
-#summarizer = pipeline("summarization", model="sshleifer/distilbart-cnn-12-6")
-# summarizer = pipeline("summarization", model="facebook/bart-large-cnn")
+# ---- PIPELINE TRANSFORMERS (chargé à la demande) ----
+_summarizer = None
+
+
+def get_summarizer():
+    """Charge le modèle de résumé Hugging Face à la première utilisation,
+    pour ne pas le télécharger à l'import (ex. en test / CI)."""
+    global _summarizer
+    if _summarizer is None:
+        from transformers import pipeline
+        _summarizer = pipeline("summarization", model="sshleifer/distilbart-cnn-12-6")
+    return _summarizer
 
 # ---- CHUNKING LONG TEXT ----
 def chunk_text(text, max_chunk=3500):
@@ -53,11 +57,11 @@ def summarize_long(text):
     partial_summaries = []
     for chunk in chunks:
         if chunk.strip():
-            s = summarizer(chunk, max_length=200, min_length=40, do_sample=False)[0]['summary_text']
+            s = get_summarizer()(chunk, max_length=200, min_length=40, do_sample=False)[0]['summary_text']
             partial_summaries.append(s)
     # Résumer le résumé des chunks (reduce)
     if partial_summaries:
-        final_summary = summarizer(" ".join(partial_summaries), max_length=250, min_length=60, do_sample=False)[0]['summary_text']
+        final_summary = get_summarizer()(" ".join(partial_summaries), max_length=250, min_length=60, do_sample=False)[0]['summary_text']
         return final_summary
     else:
         return "Aucun texte à résumer"
