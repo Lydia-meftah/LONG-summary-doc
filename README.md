@@ -13,6 +13,7 @@ résumé des résumés). Accès protégé par authentification.
 - Extraction de texte PDF (PyPDF2) et Word (python-docx)
 - App Flask avec authentification (HTTP Basic) et configuration par `.env`
 - Prête à déployer (gunicorn, Render / Railway / Heroku)
+- Tests automatisés (`unittest`) lancés en **CI** (GitHub Actions) ; modèle chargé en *lazy* (import rapide, testable sans télécharger le modèle)
 
 ## Stack
 Python · Flask · Hugging Face Transformers · PyTorch · PyPDF2 · python-docx · gunicorn
@@ -41,9 +42,18 @@ Au premier lancement, le modèle Hugging Face se télécharge automatiquement.
 ```
 app.py                 # app Flask : auth, extraction, chunking, résumé map-reduce
 templates/             # index.html, results.html, 404.html
+test_app.py            # tests unitaires (auth 401, 404, chunking)
+.github/workflows/     # CI GitHub Actions
 requirements.txt
 .env.example
 ```
+
+## Tests
+```bash
+python -m unittest discover
+```
+Les tests ne chargent pas le modèle (chargé en *lazy* via `get_summarizer()`),
+ils sont donc rapides et tournent en CI à chaque push / PR.
 
 ## Déploiement
 ```bash
